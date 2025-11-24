@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Quarterly Earnings — RevealJS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Reveal core styles -->
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@4.4.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@4.4.0/dist/theme/black.css" id="theme">
+
+  <!-- Optional: highlight.js default style (used by Reveal highlight plugin) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/default.min.css">
+
+  <style>
+    /* small custom styling */
+    .email {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+    /* make speaker notes readable in print */
+    @media print {
+      aside.notes { color: black !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Title slide -->
+      <section>
+        <h1>Quarterly Earnings Report</h1>
+        <h3>Q3 YYYY — Technology & Financials</h3>
+        <p class="email">Contact: 24f2004824@ds.study.iitm.ac.in</p>
+        <aside class="notes">
+          Introduce yourself, mention that the email is provided for follow-ups.
+        </aside>
+      </section>
+
+      <!-- Markdown slide (demonstrates Markdown parsing) -->
+      <section data-markdown>
+        <script type="text/template">
+## Highlights (Markdown slide)
+
+- Revenue up **12%** QoQ.
+- Net income improved due to cost optimization.
+- Key product line exceeded expectations.
+
+**Contact:** 24f2004824@ds.study.iitm.ac.in
+        </script>
+        <aside class="notes">
+          This slide is written in Markdown. Note the revenue growth and invite questions.
+        </aside>
+      </section>
+
+      <!-- A slide showing animated fragments -->
+      <section>
+        <h2>Key Drivers</h2>
+        <ul>
+          <li class="fragment">Increased subscription renewals</li>
+          <li class="fragment">FX tailwinds in EMEA</li>
+          <li class="fragment">Operational cost reductions</li>
+        </ul>
+        <aside class="notes">
+          Reveal each bullet with a click to emphasize each driver one by one.
+        </aside>
+      </section>
+
+      <!-- Slide with code sample and syntax highlighting -->
+      <section>
+        <h2>Example: Quick revenue calculation (JS)</h2>
+        <pre><code class="language-javascript">
+// compute annualized revenue from quarterly figures
+function annualizeQuarterly(q1, q2, q3, q4) {
+  return q1 + q2 + q3 + q4;
+}
+const q = [120000, 130000, 140000, 150000];
+console.log("Annualized revenue:", annualizeQuarterly(...q));
+        </code></pre>
+        <aside class="notes">
+          Walk through the code quickly: show how to compute basic metrics; highlight syntax.
+        </aside>
+      </section>
+
+      <!-- Slide with math (LaTeX) using MathJax -->
+      <section>
+        <h2>Financial Formula</h2>
+        <p>We compute Return on Equity (ROE):</p>
+        <p>
+          $$\mathrm{ROE} = \frac{\text{Net Income}}{\text{Average Shareholders' Equity}} \times 100\%$$
+        </p>
+        <p>Where Average Shareholders' Equity = \\( (E_{t-1} + E_t)/2 \\)</p>
+        <aside class="notes">
+          Explain each term, show a quick example with numbers in case stakeholders want clarity.
+        </aside>
+      </section>
+
+      <!-- Slide with mixed content and fragments for a step-by-step reveal -->
+      <section>
+        <h2>Risks & Mitigations</h2>
+        <ol>
+          <li class="fragment">Market volatility — maintain liquidity buffer</li>
+          <li class="fragment">Regulatory changes — active compliance monitoring</li>
+          <li class="fragment">Operational risk — automation & redundancy</li>
+        </ol>
+        <aside class="notes">
+          Reveal one at a time; highlight mitigation actions after each risk is shown.
+        </aside>
+      </section>
+
+      <!-- Closing slide -->
+      <section>
+        <h2>Thank you</h2>
+        <p>Questions? Contact: <strong>24f2004824@ds.study.iitm.ac.in</strong></p>
+        <aside class="notes">
+          Invite questions and next steps; give the email again for follow-up.
+        </aside>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Load RevealJS and plugins using ES modules via CDN -->
+  <script type="module">
+    import Reveal from 'https://unpkg.com/reveal.js@4.4.0/dist/reveal.esm.js';
+    import Markdown from 'https://unpkg.com/reveal.js@4.4.0/plugin/markdown/markdown.esm.js';
+    import Highlight from 'https://unpkg.com/reveal.js@4.4.0/plugin/highlight/highlight.esm.js';
+    import Notes from 'https://unpkg.com/reveal.js@4.4.0/plugin/notes/notes.esm.js';
+    import Math from 'https://unpkg.com/reveal.js@4.4.0/plugin/math/math.esm.js';
+
+    const deck = new Reveal({
+      plugins: [ Markdown, Highlight, Notes, Math ],
+      hash: true,
+      slideNumber: true,
+      math: {
+        // MathJax CDN (ensure internet access)
+        mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js'
+      },
+      // optional: enable features that are useful in stakeholder presentations
+      transition: 'slide',
+      width: 1200,
+      height: 700
+    });
+
+    deck.initialize();
+  </script>
+
+  <!-- If browser won't load module resources for highlight, add a fallback highlight.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+  <script>if(window.hljs) hljs.highlightAll();</script>
+</body>
+</html>
